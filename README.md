@@ -28,17 +28,24 @@ transcriptions entered by hand for analysis (facts, not copies).
 
 ## What it does
 
-- Ingests chord-symbol sequences (song sections, bars, chords).
-- Tracks key-fluctuation state: which key(s) a sentence lives in, and when it
-  drifts — relative (RMT), subdominant/dominant excursions (DMT), or parallel
-  borrowings (PMT, `◦`/`+` notation).
-- Detects named progression shapes (Oudou, Komuro-style, chromatic alto
-  moves) from a pattern library.
-- Labels modal feeling where the fluctuation supports it (Lydian, Mixolydian,
-  Dorian, Phrygian readings).
-- Flags "jazz tilt" — where borrowed-chord density and chromatics push a
-  passage out of J-pop idiom.
-- Renders a per-song harmonic map: bars × keys × feelings.
+Two systems, one proof chain (full design in `PLAN.md`):
+
+1. **The phrase-grammar synthesizer** — a generative grammar of J-pop
+   sentence structure (~45 rules: phrasing, cadence placement, fluctuation
+   legality, chord vocabulary, ambiguity injection), with its own grammar
+   checker. It generates thousands of progressions whose intended key
+   sequences are known by construction.
+2. **The constrained key-inference engine** — exact k-best search over the
+   key lattice under the sentence-length constraint. Proven correct against
+   a brute-force enumeration oracle up to 8 bars, budgeted at 5,000
+   progressions in under 120 seconds, and graded for calibrated ambiguity:
+   within a frozen margin it reports "genuinely ambiguous" instead of
+   picking. The real accuracy bar is a hand-labeled 150-progression blind
+   set.
+
+Later (post-verdict): named progression shapes (Oudou, Komuro-style),
+modal-feeling labels, the "jazz tilt" flag, and the one-screen harmonic
+map: bars × keys × feelings.
 
 ## Division of labor
 
