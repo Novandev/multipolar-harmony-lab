@@ -1,4 +1,4 @@
-# Questions for Novan — the theory rulings
+# QUESTIONS.md — the theory rulings
 
 These are yours. You've had the framework since 2019 and the ear since age
 ten; I'm building the machine that has to agree with both. Answer in any
